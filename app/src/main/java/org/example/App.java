@@ -3,12 +3,33 @@
  */
 package org.example;
 
-public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
+import java.util.Arrays;
 
+public class App {
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        LoopCalculator loops = new LoopCalculator();
+        StreamCalculator streams = new StreamCalculator();
+        ArrayFunctions functions = new ArrayFunctions();
+        int[] nums = {4, 8, 15, 16, 23, 42};
+
+        System.out.println("Numbers: " + Arrays.toString(nums));
+
+        System.out.println("For loops");
+        System.out.println("Maximum: " + loops.maximumUsingForLoop(nums));
+        System.out.println("Minimum: " + loops.minimumUsingForLoop(nums));
+        System.out.println("Sum: " + loops.sumUsingForLoop(nums));
+        System.out.println("Average: " + loops.averageUsingForLoop(nums));
+
+        System.out.println("Streams");
+        System.out.println("Maximum: " + streams.maximumUsingStream(nums));
+        System.out.println("Minimum: " + streams.minimumUsingStream(nums));
+        System.out.println("Sum: " + streams.sumUsingStream(nums));
+        System.out.println("Average: " + streams.averageUsingStream(nums));
+
+        System.out.println("Extra credit");
+        System.out.println("Evens: " + Arrays.toString(functions.evensOnly(nums)));
+        System.out.println("Odds: " + Arrays.toString(functions.oddsOnly(nums)));
+        System.out.println("Add five: " + Arrays.toString(functions.addFive(nums)));
+        System.out.println("Squares: " + Arrays.toString(functions.squareNumbers(nums)));
     }
 }
